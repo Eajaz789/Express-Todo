@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+</head>
+<body>
+    <h1>Edit Student</h1>
+    <form action="/update/<%= student.id %>" method="post">
+        <div>
+            <label for="id">ID:</label>
+            <input type="text" name="id" value="<%= student.id %>">
+        </div>
+        <div>
+            <label for="name">Name:</label>
+            <input type="text" name="name" value="<%= student.name %>">
+        </div>
+        <button type="submit">Update</button>
+    </form>
+    <a href="/">Back to List</a>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <h1>home</h1>
+    <form action="/insertData" method="post">
+
+        <input type="text" placeholder="enter id" name="id">
+        <input type="text" placeholder="enter name" name="name">
+        <input type="submit">
+    </form>
+
+
+    <table border="2">
+        <tr>
+            <td>ID</td>
+            <td>Name</td>
+        </tr>
+
+        <%student.map((el,i)=>{%>
+            <tr>
+                <td><%=el.id %></td>
+                <td><%=el.name %></td>
+                <td>
+                    <form action="/delete" method="post" style="display: inline;">
+                        <input type="hidden" name="delete" value="<%= el.id %>">
+                        <button type="submit">Delete</button>
+                    </form>
+                    
+                    <a href="/edit/<%= el.id %>">
+                        <button>Edit</button>
+                    </a>
+                </td>
+            </tr>
+
+            <%})%>
+    </table>
+</body>
+</html>
